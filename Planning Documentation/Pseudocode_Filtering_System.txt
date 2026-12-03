@@ -1,0 +1,71 @@
+﻿Iniasliaze filters RoomFilters  
+building            // building number eg 1,2,3 
+availableFrom       // start of time slot
+availableTo         //end of time slot
+roomNumb            // room number
+
+
+function filterrooms(roomNumb, building, availableFrom, availableTo)
+
+
+if startTime is after endtime then
+output "end time must be after start time"
+return nothing
+end if
+
+
+    allRooms gets all rooms from database
+    matchingRooms with empty list
+
+
+            for each room in allRooms
+                       keep true
+
+
+if building was given and room does not equal building then
+        keep false
+    end if
+
+
+if startTime was given and room is booked between startTime and endTime then
+        keep false
+    end if
+
+
+if keep = true then
+add room to matchingrooms
+        end for
+
+
+    sort matchingRooms by name/room ID
+    return matchingRooms
+end function
+
+
+
+
+
+
+
+
+
+main program - 
+Take in input user input for
+- roomNumb
+- building
+- availableFrom
+- availableTo
+
+
+
+
+results  filterrooms(roomNumb, building, availableFrom, availableTo)
+
+
+if results is empty then
+    output "no rooms match your search"
+else
+    for each room in results
+        output room name/ number, building number
+    end for
+end if
