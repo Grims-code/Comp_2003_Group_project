@@ -1,0 +1,204 @@
+/* ========================================
+   GENERAL PAGE SETTINGS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #181c20;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   MAIN PAGE TITLE
+======================================== */
+
+.main-title {
+    text-align: center;
+    color: #a8c8df;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+
+/* ========================================
+   LOGIN BOX
+======================================== */
+
+.login-box {
+    width: 82%;
+    max-width: 450px;
+    margin: 35px auto 0;
+}
+
+.login-box h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 43px;
+    color: white;
+}
+
+
+/* ========================================
+   FORM GROUPS
+======================================== */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 42px;
+    background-color: #252c32;
+    border: 1px solid #52616a;
+    border-radius: 7px;
+    padding: 0 11px;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #70aec6;
+    background-color: #2b343b;
+}
+
+.form-group input::placeholder {
+    color: #b8c2c9;
+    opacity: 1;
+}
+
+
+/* ========================================
+   FORGOT PASSWORD
+======================================== */
+
+.forgot-password {
+    text-align: right;
+    margin-top: -9px;
+    margin-bottom: 29px;
+}
+
+.forgot-password a {
+    color: #00aeef;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
+button {
+    width: 100%;
+    height: 47px;
+    background-color: #70aec6;
+    border: none;
+    border-radius: 7px;
+    color: #000;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #85bfd5;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================
+   SIGN UP SECTION
+======================================== */
+
+.signup {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+}
+
+.signup a {
+    color: #00aeef;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid #a8c8df;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+
+    .main-title {
+        font-size: 22px;
+    }
+
+    .login-box {
+        width: 82%;
+        margin-top: 45px;
+    }
+
+    .login-box h2 {
+        margin-bottom: 35px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL SCREEN ADJUSTMENTS
+======================================== */
+
+@media (max-width: 320px) {
+
+    .main-title {
+        font-size: 19px;
+    }
+
+    .login-box {
+        width: 90%;
+    }
+
+}
