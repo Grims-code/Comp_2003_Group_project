@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Therapy room booking system for therapists.">
+    <title>Therapy Room Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="#dashboard" class="logo" data-page="dashboard">
+        THERAPY ROOM BOOKING
+    </a>
+
+    <div class="header-controls">
+
+        <nav aria-label="Main navigation">
+        <a href="#dashboard" data-page="dashboard">Home</a>
+        <a href="#rooms" data-page="rooms">Find a Room</a>
+        <a href="#dashboard" data-page="dashboard">My Bookings</a>
+        <a href="#account" id="accountLink">Account</a>
+        <a href="#logout" id="logoutLink">Logout</a>
+        </nav>
+
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+        >
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+        </button>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- ================================== -->
+    <!-- PAGE 2: ROOM SELECTOR / SEARCH PAGE -->
+    <!-- ================================== -->
+
+    <section id="rooms" class="page">
+
+        <div class="page-heading">
+            <h1>Find a Therapy Room</h1>
+            <p>Search for available therapy rooms and select a suitable time.</p>
+        </div>
+
+        <div class="notice">
+            <h2>BOOKING RESTRICTIONS</h2>
+            <ul>
+                <li>Bookings must be made in hourly time slots.</li>
+                <li>Half-hour bookings are not permitted.</li>
+                <li>Minimum booking duration is one hour.</li>
+                <li>Bookings can only be made up to 6 weeks (42 days) in advance.</li>
+            </ul>
+        </div>
+
+        <form id="searchForm" class="search-panel">
+
+            <div class="form-group">
+                <label for="searchDate">Select Date</label>
+                <input type="date" id="searchDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="startTime">Start Time</label>
+                <select id="startTime" required>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="endTime">End Time</label>
+                <select id="endTime" required>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Search Rooms
+            </button>
+
+        </form>
+
+        <p id="searchMessage" class="feedback" role="status"></p>
+
+        <div class="room-list">
+
+            <article class="room-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+                    alt="Comfortable and private therapy room"
+                    class="room-image"
+                >
+
+                <div class="room-information">
+                    <h2>Room 101 | First Floor</h2>
+                    <p>Comfortable private therapy room.</p>
+                    <p><strong>Facilities:</strong> Chairs, Sofa, Desk</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="availability available">
+                        Available
+                    </span>
+                </div>
+
+                <button
+                    class="primary-button view-room"
+                    data-room="101"
+                >
+                    View Room
+                </button>
+
+            </article>
+
+
+            <article class="room-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700"
+                    alt="Spacious therapy room with comfortable furniture"
+                    class="room-image"
+                >
+
+                <div class="room-information">
+                    <h2>Room 102 | Ground Floor</h2>
+                    <p>Quiet and spacious therapy room.</p>
+                    <p><strong>Facilities:</strong> Chairs, Table</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="availability unavailable">
+                        Unavailable
+                    </span>
+                </div>
+
+                <button
+                    class="secondary-button view-room"
+                    data-room="102"
+                >
+                    View Room
+                </button>
+
+            </article>
+
+
+            <article class="room-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700"
+                    alt="Bright and welcoming private room"
+                    class="room-image"
+                >
+
+                <div class="room-information">
+                    <h2>Room 103 | Second Floor</h2>
+                    <p>Bright room suitable for individual sessions.</p>
+                    <p><strong>Facilities:</strong> Sofa, Desk, Natural Lighting</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="availability available">
+                        Available
+                    </span>
+                </div>
+
+                <button
+                    class="primary-button view-room"
+                    data-room="103"
+                >
+                    View Room
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================ -->
+    <!-- PAGE 3: ROOM INFORMATION PAGE    -->
+    <!-- ================================ -->
+
+    <section id="roomDetails" class="page">
+
+        <button class="back-button" data-page="rooms">
+            &larr; Back to Room Selector
+        </button>
+
+        <div class="page-heading">
+            <h1 id="detailRoomTitle">Room 101 - Private Therapy Room</h1>
+        </div>
+
+        <div class="room-detail-layout">
+
+            <img
+                id="detailRoomImage"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900"
+                alt="Photograph of the selected therapy room"
+                class="large-room-image"
+            >
+
+            <div class="room-description">
+
+                <h2>Room Description</h2>
+
+                <p id="detailDescription">
+                    This room provides a comfortable and private
+                    environment for individual therapy sessions.
+                </p>
+
+                <p><strong>Building:</strong> Main Building</p>
+                <p id="detailFloor"><strong>Floor:</strong> First Floor</p>
+
+                <h3>Facilities</h3>
+                <ul id="detailFacilities">
+                    <li>Comfortable chairs</li>
+                    <li>Sofa</li>
+                    <li>Desk</li>
+                    <li>Natural lighting</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="booking-section">
+
+            <h2>BOOK THIS ROOM</h2>
+
+            <div class="availability-layout">
+
+                <div class="form-group">
+                    <label for="detailDate">
+                        Select Date (Maximum 6 Weeks Ahead)
+                    </label>
+
+                    <input type="date" id="detailDate">
+                </div>
+
+                <div class="slot-container">
+
+                    <h3>Room Availability for Selected Date</h3>
+
+                    <div id="timeSlots" class="time-slots">
+
+                        <!-- Time slots generated by JavaScript -->
+
+                    </div>
+
+                    <p id="slotMessage" class="feedback" role="status">
+                        Please select an available time slot.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button
+                id="bookRoomButton"
+                class="primary-button"
+                disabled
+            >
+                Book Selected Slot
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- PAGE 4: BOOKING CONFIRMATION PAGE -->
+    <!-- ================================= -->
+
+    <section id="confirmation" class="page">
+
+        <!-- BOOKING REVIEW STATE -->
+
+        <div id="bookingReview">
+
+            <div class="page-heading centered">
+                <h1>BOOKING REVIEW</h1>
+                <h2>Review Your Booking</h2>
+                <p>
+                    Please check your booking details before
+                    confirming your reservation.
+                </p>
+            </div>
+
+            <div class="confirmation-card">
+
+                <h2>BOOKING DETAILS</h2>
+
+                <div class="booking-details">
+
+                    <p><strong>Room:</strong>
+                        <span id="reviewRoom">Room 101</span>
+                    </p>
+
+                    <p><strong>Building:</strong> Main Building</p>
+
+                    <p><strong>Floor:</strong>
+                        <span id="reviewFloor">First Floor</span>
+                    </p>
+
+                    <p><strong>Date:</strong>
+                        <span id="reviewDate">Not selected</span>
+                    </p>
+
+                    <p><strong>Start Time:</strong>
+                        <span id="reviewStart">09:00</span>
+                    </p>
+
+                    <p><strong>End Time:</strong>
+                        <span id="reviewEnd">10:00</span>
+                    </p>
+
+                    <p><strong>Duration:</strong>
+                        <span id="reviewDuration">1 Hour</span>
+                    </p>
+
+                    <p><strong>Therapist:</strong> Logged in User</p>
+
+                </div>
+
+            </div>
+
+            <div class="confirmation-actions">
+
+                <button id="confirmBooking" class="primary-button">
+                    Confirm Booking
+                </button>
+
+                <button class="secondary-button" data-page="rooms">
+                    Return to Room Selector
+                </button>
+
+            </div>
+
+            <p class="small-message">
+                Your booking will only be confirmed once the system
+                has successfully reserved the selected room and time slot.
+            </p>
+
+        </div>
+
+
+        <!-- SUCCESSFUL BOOKING STATE -->
+
+        <div id="bookingSuccess" class="success-container" hidden>
+
+            <div class="success-heading">
+
+                <span class="success-icon" aria-hidden="true">
+                    &#10003;
+                </span>
+
+                <h1>Booking Confirmed!</h1>
+
+                <p>
+                    Your room has been successfully reserved.
+                    Your booking is now confirmed.
+                </p>
+
+            </div>
+
+            <div class="success-card">
+
+                <h2>CONFIRMED BOOKING SUMMARY</h2>
+
+                <p><strong>Room:</strong>
+                    <span id="successRoom">Room 101</span>
+                </p>
+
+                <p><strong>Building:</strong> Main Building</p>
+
+                <p><strong>Floor:</strong>
+                    <span id="successFloor">First Floor</span>
+                </p>
+
+                <p><strong>Date:</strong>
+                    <span id="successDate">Not selected</span>
+                </p>
+
+                <p><strong>Time:</strong>
+                    <span id="successTime">09:00 - 10:00</span>
+                </p>
+
+                <p><strong>Therapist:</strong> Logged in User</p>
+
+            </div>
+
+            <button class="primary-button" data-page="dashboard">
+                Return to Dashboard
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- PAGE 5: THERAPIST DASHBOARD       -->
+    <!-- ================================= -->
+
+    <section id="dashboard" class="page">
+
+        <div class="page-heading">
+            <h1>Welcome Back, Therapist</h1>
+            <p>Manage your upcoming and previous room bookings.</p>
+        </div>
+
+
+        <div class="dashboard-heading">
+            <h2>Your Upcoming Bookings</h2>
+        </div>
+
+        <div id="upcomingBookings" class="booking-list">
+
+            <article class="dashboard-booking">
+
+                <div>
+                    <h3>BOOKING 1</h3>
+                    <p><strong>Room:</strong> Room 101</p>
+                    <p><strong>Date:</strong> 15/12/2026</p>
+                    <p><strong>Time:</strong> 09:00 - 10:00</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="booking-status confirmed">
+                        Confirmed
+                    </span>
+                </div>
+
+                <button class="cancel-button">
+                    Cancel Booking
+                </button>
+
+            </article>
+
+            <article class="dashboard-booking">
+
+                <div>
+                    <h3>BOOKING 2</h3>
+                    <p><strong>Room:</strong> Room 103</p>
+                    <p><strong>Date:</strong> 17/12/2026</p>
+                    <p><strong>Time:</strong> 11:00 - 12:00</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="booking-status confirmed">
+                        Confirmed
+                    </span>
+                </div>
+
+                <button class="cancel-button">
+                    Cancel Booking
+                </button>
+
+            </article>
+
+        </div>
+
+
+        <button class="primary-button find-room-button" data-page="rooms">
+            Find a Room
+        </button>
+
+
+        <div class="dashboard-heading past-heading">
+            <h2>Your Past Bookings</h2>
+        </div>
+
+        <div id="pastBookings" class="booking-list">
+
+            <article class="dashboard-booking past-booking">
+
+                <div>
+                    <h3>BOOKING 3</h3>
+                    <p><strong>Room:</strong> Room 102</p>
+                    <p><strong>Date:</strong> 09/12/2026</p>
+                    <p><strong>Time:</strong> 09:00 - 10:00</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="booking-status completed">
+                        Completed
+                    </span>
+                </div>
+
+            </article>
+
+            <article class="dashboard-booking past-booking">
+
+                <div>
+                    <h3>BOOKING 4</h3>
+                    <p><strong>Room:</strong> Room 104</p>
+                    <p><strong>Date:</strong> 08/12/2026</p>
+                    <p><strong>Time:</strong> 14:00 - 15:00</p>
+                    <p><strong>Location:</strong> Main Building</p>
+                    <span class="booking-status cancelled">
+                        Cancelled
+                    </span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Therapy Room Booking System</p>
+</footer>
+
+</body>
+</html>
